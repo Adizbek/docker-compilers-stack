@@ -1,8 +1,8 @@
-FROM ubuntu:focal-20240216
+FROM ubuntu:24.04
 ARG DEBIAN_FRONTEND=noninteractive
 
-RUN apt update && apt install -y libicu66 libssl-dev wget curl git  zip unzip build-essential libffi-dev libbz2-dev \
-    liblzma-dev libsqlite3-dev libncurses5-dev libgdbm-dev zlib1g-dev libreadline-dev
+RUN apt-get update && apt-get install -y libicu74 libssl-dev wget curl git zip unzip build-essential libffi-dev libbz2-dev \
+    liblzma-dev libsqlite3-dev libncurses-dev libgdbm-dev zlib1g-dev libreadline-dev ca-certificates
 
 #SHELL ["/bin/bash", "-c"]
 
@@ -14,12 +14,11 @@ RUN curl -o pyenv-installer.sh https://pyenv.run && \
 
 ENV PATH "$PYENV_ROOT/bin:$PATH"
 
-# includes pypy 3.10, python 3.11, python 2.7, graalpy 23 (python 3.10)
+# includes pypy 3.11, python 3.13, graalpy 24 (python 3.11)
 
-RUN pyenv install pypy3.10
-RUN pyenv install 3.12
-RUN pyenv install 2.7.18
-RUN pyenv install graalpy-23.0.0
+RUN pyenv install pypy3.11
+RUN pyenv install 3.13
+RUN pyenv install graalpy-24.2.1
 
 # All python version will be installed in $PYENV_ROOT/versions, copy them to /opt/python in your image
 # PYENV_ROOT is /opt/pyenv

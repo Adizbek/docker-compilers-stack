@@ -1,11 +1,11 @@
-FROM ubuntu:focal-20240216
+FROM ubuntu:24.04
 ARG DEBIAN_FRONTEND=noninteractive
 
-RUN apt update && apt install -y libicu66 libssl-dev wget
+RUN apt-get update && apt-get install -y libicu74 libssl-dev wget ca-certificates
 
 SHELL ["/bin/bash", "-c"]
 
-# install dotnet 8
-RUN (mkdir /opt/dotnet8 && cd /opt/dotnet8 && \
-  wget https://download.visualstudio.microsoft.com/download/pr/85bcc525-4e9c-471e-9c1d-96259aa1a315/930833ef34f66fe9ee2643b0ba21621a/dotnet-sdk-8.0.201-linux-x64.tar.gz && tar -xvf dotnet-sdk-8.0.201-linux-x64.tar.gz && \
-  rm dotnet-sdk-8.0.201-linux-x64.tar.gz)
+# install dotnet 10
+RUN (mkdir /opt/dotnet10 && cd /opt/dotnet10 && \
+  wget https://dotnetcli.azureedge.net/dotnet/Sdk/10.0.203/dotnet-sdk-10.0.203-linux-x64.tar.gz && tar -xvf dotnet-sdk-10.0.203-linux-x64.tar.gz && \
+  rm dotnet-sdk-10.0.203-linux-x64.tar.gz)

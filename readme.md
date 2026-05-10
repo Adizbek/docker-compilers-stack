@@ -1,28 +1,28 @@
 ### Docker image
 
+Base image: Ubuntu 24.04 LTS (noble)
+
 Installed compilers:
 
-- Java 8 openjdk 1.8.0.282
-- Java 11 openjdk 11.0.11
-- Java 20 openjdk
-- Java 20 graal
-- Kotlin 1.9.0
-- C++ gcc version 9.4.0
-- Python2 2.7.18
-- Python3 3.11.4
-- PyPy 7.3.12 (python 3.10.12)
-- GraalPy 23 (python 3.10.8)
-- NodeJs v16.20.2, npm 8.19.4
-- PascalABC.NET 3.6.2
-- Free Pascal 3.0.4
-- PHP 7.4.3
-- Golang 1.20.3
-- Swift 5.8
-- Ruby 2.7.0
-- Dotnet 7.0.400
-- Dart 3.1.0
-- Rust 1.71.1
-- Haskell 9.2.8
+- Java 8 Temurin 8.0.452
+- Java 11 Temurin 11.0.27
+- Java 21 Temurin 21.0.7 (LTS)
+- Java 23 GraalVM
+- Kotlin 2.3.20
+- C++ gcc 13.x
+- Python3 3.13
+- PyPy 3.11
+- GraalPy 24.2.1
+- NodeJs v24.x LTS
+- PascalABC.NET 3.11.1
+- Free Pascal 3.2.2
+- PHP 8.4
+- Golang 1.26.3
+- Swift 6.3.1
+- Ruby 3.2.x
+- Dotnet 10.0.203
+- Dart 3.11.5
+- Rust 1.95.0
 
 Installed 3rd programs:
 
