@@ -1,33 +1,36 @@
 ### Docker image
 
-Base image: Ubuntu 24.04 LTS (noble)
+`adizbek/ubuntu-compilers:6.0.0`, on Ubuntu 26.04 LTS (resolute). It holds only what the robocontest checker runs, so it is
+4.45 GB instead of the 11 GB of 5.0.0.
 
-Installed compilers:
+Compilers and paths:
 
-- Java 8 Temurin 8.0.452
-- Java 11 Temurin 11.0.27
-- Java 21 Temurin 21.0.7 (LTS)
-- Java 23 GraalVM
-- Kotlin 2.3.20
-- C++ gcc 13.x
-- Python3 3.13
-- PyPy 3.11
-- GraalPy 24.2.1
-- NodeJs v24.x LTS
-- PascalABC.NET 3.11.1
+- C and C++17: GCC 15.2 (`gcc`, `g++`)
+- C++23: GCC 16.2.0 at `/opt/gcc16`
+- Python 3.14.10 at `/opt/python3`, PyPy 3.12 (8.0.1) at `/opt/pypy`
+- Java: Temurin 8u514, 11.0.33.1 and 21.0.13.1 in `/opt/jdk8`, `/opt/jdk11` and `/opt/jdk21`; `/opt/java8`, `/opt/java11` and `/opt/java21` point to their `bin`
+- Kotlin 2.4.21 at `/opt/kotlin`
+- Node.js 26 LTS (`node`, `npm`)
+- PHP 8.5 and Ruby 3.3 from Ubuntu
+- Go 1.27.4 at `/usr/local/go`
+- Rust 1.100.1 at `/opt/rust` (minimal profile)
+- Swift 6.4.3 at `/opt/swift`
+- Dart 3.14.2 at `/usr/lib/dart`
+- .NET SDK 10.0.404 at `/opt/dotnet10`
 - Free Pascal 3.2.2
-- PHP 8.4
-- Golang 1.26.3
-- Swift 6.3.1
-- Ruby 3.2.x
-- Dotnet 10.0.203
-- Dart 3.11.5
-- Rust 1.95.0
+- Mono 6.14.1 from Ubuntu, plus Mono's C# compiler (`mcs`) alone
+- PascalABC.NET at `/opt/PABCNETC`, from `compilers/PABCNETC.tar.gz` (the download on robocontest.uz is gone)
 
-Separate images in `compilers/`:
+Images in `compilers/`, built before the base image (`build.sh` does this):
 
-- `compiler-gcc`: GCC 16.2.0 for C++23. The checker copies it to `/opt/gcc16`; it is not part of this base image.
+- `compiler-gcc:16.2.0`: GCC 16.2.0, built from source with a pinned checksum
+- `compiler-python:3.0`: CPython and PyPy, built with pyenv's python-build
+- `compiler-java:1.0`: the three JDKs and Kotlin, downloaded with SHA-256 checks
+- `compiler-dotnet:10.0.404`: the .NET SDK, with a SHA-512 check
 
-Installed 3rd programs:
+Every download is pinned and checked. `test/run.sh` compiles and runs a small program in every language with the
+checker's own commands:
 
-- [time(1)](http://man7.org/linux/man-pages/man1/time.1.html) for memory utilization info, can be used other see refs
+```
+docker run --rm --network none -v "$PWD/test:/test:ro" --entrypoint bash adizbek/ubuntu-compilers:6.0.0 /test/run.sh
+```
