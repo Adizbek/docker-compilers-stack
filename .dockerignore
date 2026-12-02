@@ -2,3 +2,6 @@
 .github
 .git
 *.DS_STORE
+test
+compilers/*
+!compilers/PABCNETC.tar.gz
