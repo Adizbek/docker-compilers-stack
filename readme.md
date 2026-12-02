@@ -24,6 +24,10 @@ Installed compilers:
 - Dart 3.11.5
 - Rust 1.95.0
 
+Separate images in `compilers/`:
+
+- `compiler-gcc`: GCC 16.2.0 for C++23. The checker copies it to `/opt/gcc16`; it is not part of this base image.
+
 Installed 3rd programs:
 
 - [time(1)](http://man7.org/linux/man-pages/man1/time.1.html) for memory utilization info, can be used other see refs
